@@ -15,7 +15,12 @@ class PhotoStorage(private val context: Context) {
     suspend fun import(uri: Uri): String? = withContext(Dispatchers.IO) {
         val target = File(dir, "${UUID.randomUUID()}.jpg")
         val input = context.contentResolver.openInputStream(uri) ?: return@withContext null
-        input.use { source -> target.outputStream().use { source.copyTo(it) } }
+        try {
+            input.use { source -> target.outputStream().use { source.copyTo(it) } }
+        } catch (e: Exception) {
+            target.delete() // don't leave a half-copied photo behind
+            throw e
+        }
         target.absolutePath
     }
 

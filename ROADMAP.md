@@ -63,3 +63,11 @@ first, then making the data useful, then reducing the effort of logging it.
 - **Units are metric only** until the v0.2 setting.
 - **Reminders can arrive a few minutes late.** They use battery-friendly alarms, and aggressive
   battery savers on some phones may delay them further.
+
+## Code review (2026-11-15)
+
+A short, partial read of the code (mostly server and network paths), not a full audit.
+Not compiled or run (no emulator on the PC).
+
+- [x] `PhotoStorage.import()`: if the copy failed partway, the half-written photo stayed in app storage with nothing pointing at it. It is now deleted (commit 70b3e88, not yet built).
+- [ ] The reminder receivers run their work in a coroutine scope with no exception handler, so an error there would crash the app. Unlikely.
